@@ -7,5 +7,22 @@ const pedido = {
     { produto: 'B', qtd: 3 },
     { produto: 'C', qtd: 1 }
   ],
-  total: 100
+  total: 60
 };
+
+test('todos os itens têm propriedade produto definida', () => {
+  pedido.itens.forEach(item => {
+    expect(item.produto).toBeDefined();
+  });
+});
+
+test('nenhuma quantidade é menor ou igual a 0', () => {
+  pedido.itens.forEach(item => {
+    expect(item.qtd).toBeGreaterThan(0);
+  });
+});
+
+test('total é a soma das quantidades multiplicadas por 10', () => {
+  const somaEsperada = pedido.itens.reduce((acc, item) => acc + item.qtd * 10, 0);
+  expect(pedido.total).toBe(somaEsperada);
+});
