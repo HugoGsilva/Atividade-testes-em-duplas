@@ -33,6 +33,23 @@ app.post('/livros', (req, res) => {
   res.status(201).json(novoLivro);
 });
 
+// PUT /livros/:id
+app.put('/livros/:id', (req, res) => {
+  const livroId = parseInt(req.params.id);
+  const index = livros.findIndex(l => l.id === livroId);
+
+  if (index !== -1) {
+    livros[index] = {
+      ...livros[index],
+      titulo: req.body.titulo !== undefined ? req.body.titulo : livros[index].titulo,
+      autor: req.body.autor !== undefined ? req.body.autor : livros[index].autor,
+      disponivel: req.body.disponivel !== undefined ? req.body.disponivel : livros[index].disponivel
+    };
+    res.json(livros[index]);
+  } else {
+    res.status(404).json({ erro: 'Livro não encontrado' });
+  }
+});
 
 // Função auxiliar para testes
 app.resetLivros = (estadoInicial = []) => {

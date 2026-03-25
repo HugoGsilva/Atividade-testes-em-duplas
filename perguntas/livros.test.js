@@ -46,5 +46,34 @@ describe('API Livros', () => {
     expect(res.body[0].titulo).toBe('Livro 1');
   });
 
-});
+  // Testes para PUT /livros/:id
+  it('deve atualizar um livro pelo id', async () => {
+    app.resetLivros([{ id: 1, titulo: '1984', autor: 'George Orwell', disponivel: true }]);
 
+    const res = await request(app)
+      .put('/livros/1')
+      .send({
+        titulo: 'A Revolução dos Bichos',
+        autor: 'George Orwell',
+        disponivel: false
+      });
+
+    expect(res.statusCode).toBe(200);
+    expect(res.body.titulo).toBe('A Revolução dos Bichos');
+    expect(res.body.disponivel).toBe(false);
+  });
+
+  // Testes para DELETE /livros/:id
+  it('deve remover um livro pelo id', async () => {
+    app.resetLivros([{ id: 1, titulo: 'A Revolução dos Bichos', autor: 'George Orwell', disponivel: true }]);
+
+    const res = await request(app).delete('/livros/1');
+    expect(res.statusCode).toBe(200);
+    expect(res.body.mensagem).toBe('Livro removido com sucesso');
+
+    // Verifica se o livro foi realmente removido
+    const resGet = await request(app).get('/livros/1');
+    expect(resGet.statusCode).toBe(404);
+  });
+
+});
