@@ -51,6 +51,20 @@ app.put('/livros/:id', (req, res) => {
   }
 });
 
+// DELETE /livros/:id
+app.delete('/livros/:id', (req, res) => {
+  const livroId = parseInt(req.params.id);
+  const index = livros.findIndex(l => l.id === livroId);
+
+  if (index !== -1) {
+    livros.splice(index, 1);
+    res.json({ mensagem: 'Livro removido com sucesso' });
+  } else {
+    res.status(404).json({ erro: 'Livro não encontrado' });
+  }
+});
+
+
 // Função auxiliar para testes
 app.resetLivros = (estadoInicial = []) => {
   livros = [...estadoInicial];

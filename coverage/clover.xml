@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1774404197598" clover="3.2.0">
-  <project timestamp="1774404197598" name="All files">
-    <metrics statements="27" coveredstatements="25" conditionals="13" coveredconditionals="6" methods="9" coveredmethods="8" elements="49" coveredelements="39" complexity="0" loc="27" ncloc="27" packages="1" files="1" classes="1"/>
+<coverage generated="1774404610616" clover="3.2.0">
+  <project timestamp="1774404610616" name="All files">
+    <metrics statements="34" coveredstatements="32" conditionals="15" coveredconditionals="8" methods="11" coveredmethods="10" elements="60" coveredelements="50" complexity="0" loc="34" ncloc="34" packages="1" files="1" classes="1"/>
     <file name="app.js" path="C:\Users\mateu\Documents\Atividade-Testes\Atividade-testes-em-duplas\app.js">
-      <metrics statements="27" coveredstatements="25" conditionals="13" coveredconditionals="6" methods="9" coveredmethods="8"/>
+      <metrics statements="34" coveredstatements="32" conditionals="15" coveredconditionals="8" methods="11" coveredmethods="10"/>
       <line num="1" count="1" type="stmt"/>
       <line num="3" count="1" type="stmt"/>
       <line num="4" count="1" type="stmt"/>
@@ -12,10 +12,10 @@
       <line num="10" count="3" type="stmt"/>
       <line num="11" count="1" type="stmt"/>
       <line num="15" count="1" type="stmt"/>
-      <line num="16" count="1" type="stmt"/>
-      <line num="17" count="1" type="cond" truecount="1" falsecount="1"/>
+      <line num="16" count="2" type="stmt"/>
+      <line num="17" count="2" type="cond" truecount="2" falsecount="0"/>
       <line num="18" count="1" type="stmt"/>
-      <line num="20" count="0" type="stmt"/>
+      <line num="20" count="1" type="stmt"/>
       <line num="25" count="1" type="stmt"/>
       <line num="26" count="1" type="stmt"/>
       <line num="32" count="1" type="stmt"/>
@@ -27,10 +27,17 @@
       <line num="42" count="1" type="stmt"/>
       <line num="48" count="1" type="stmt"/>
       <line num="50" count="0" type="stmt"/>
-      <line num="55" count="1" type="cond" truecount="0" falsecount="1"/>
-      <line num="56" count="7" type="stmt"/>
-      <line num="59" count="1" type="stmt"/>
+      <line num="55" count="1" type="stmt"/>
+      <line num="56" count="1" type="stmt"/>
+      <line num="57" count="1" type="stmt"/>
+      <line num="59" count="1" type="cond" truecount="1" falsecount="1"/>
+      <line num="60" count="1" type="stmt"/>
       <line num="61" count="1" type="stmt"/>
+      <line num="63" count="0" type="stmt"/>
+      <line num="69" count="1" type="cond" truecount="0" falsecount="1"/>
+      <line num="70" count="9" type="stmt"/>
+      <line num="73" count="1" type="stmt"/>
+      <line num="75" count="1" type="stmt"/>
     </file>
   </project>
 </coverage>
